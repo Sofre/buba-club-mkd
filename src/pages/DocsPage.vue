@@ -50,6 +50,18 @@
             <ul v-if="block.bullets" class="docs-list">
               <li v-for="bullet in block.bullets" :key="bullet">{{ bullet }}</li>
             </ul>
+            <div v-if="block.links" class="docs-external-links">
+              <a
+                v-for="link in block.links"
+                :key="link.href"
+                class="docs-external-link"
+                :href="link.href"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {{ link.label }} <span aria-hidden="true">↗</span>
+              </a>
+            </div>
             <pre v-if="block.code" class="docs-code"><code>{{ block.code }}</code></pre>
           </section>
         </article>
@@ -81,12 +93,13 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 
-type DocsSection = 'overview' | 'setup' | 'devnotes' | 'system' | 'ci-cd'
+type DocsSection = 'overview' | 'setup' | 'devnotes' | 'system' | 'cred' | 'dev' | 'ci-cd'
 
 type DocsBlock = {
   title: string
   paragraphs?: string[]
   bullets?: string[]
+  links?: { label: string; href: string }[]
   code?: string
 }
 
@@ -106,6 +119,8 @@ const docsNavigation = [
   { section: 'setup', path: 'setup', label: 'Setup' },
   { section: 'devnotes', path: 'devnotes', label: 'Developer notes' },
   { section: 'system', path: 'system', label: 'System' },
+  { section: 'cred', path: 'cred', label: 'Credentials' },
+  { section: 'dev', path: 'dev', label: 'Developer' },
   { section: 'ci-cd', path: 'ci/cd', label: 'CI / CD' },
 ] as const
 
@@ -139,6 +154,8 @@ const documents: Record<DocsSection, DocsDocument> = {
           'Use Setup to install dependencies and configure local environment variables.',
           'Use Developer notes to find the frontend entry points and content modules.',
           'Use System for the request flow and API responsibilities.',
+          'Use Credentials to learn how to request access without exposing secrets.',
+          'Use Developer for project authorship and contact links.',
           'Use CI / CD for build, test, and deployment guidance.',
         ],
       },
@@ -148,49 +165,53 @@ const documents: Record<DocsSection, DocsDocument> = {
     section: 'setup',
     path: 'setup',
     label: 'Setup',
-    title: 'Local setup',
-    summary: 'Install the frontend and API dependencies, configure local environment variables, then run each application.',
+    title: 'Local and production setup',
+    summary: 'Fork the repository, configure both applications, work locally in your IDE, and understand the production setup.',
     blocks: [
       {
         title: 'Requirements',
         bullets: [
-          'Use a current Node.js release supported by the installed Vite and Next.js versions.',
-          'Install dependencies independently in the repository root and api-server/.',
-          'Cloudinary, Turnstile, and SMTP credentials are only needed for the corresponding live API features.',
+          'Install Git, Node.js 22 or newer, npm, and Visual Studio Code (or another IDE).',
+          'Request access to required service credentials from the club president or the previous developer; see Credentials.',
         ],
       },
       {
-        title: 'Install and run',
-        paragraphs: ['Run the frontend and API in separate terminals.'],
-        code: 'npm install\nnpm run dev\n\n# In another terminal\ncd api-server\nnpm install\nnpm run dev',
-      },
-      {
-        title: 'Frontend environment',
+        title: 'Fork and clone',
         paragraphs: [
-          'Create a root .env.local file for Vite values. The gallery and contact form use VITE_API_URL; without it, the frontend targets the local API at http://localhost:3000.',
-          'The membership/contact form also reads VITE_TURNSTILE_SITE_KEY in the browser. VITE_ variables are public client configuration—never put secrets in them.',
+          'Open the project repository on GitHub and select Fork. Clone your fork, then open the cloned project folder in your IDE.',
         ],
-        code: 'VITE_API_URL=http://localhost:3000\nVITE_TURNSTILE_SITE_KEY=your-turnstile-site-key',
+        code: 'git clone https://github.com/<your-github-username>/buba-club-mkd.git\ncd buba-club-mkd\ncode .',
       },
       {
-        title: 'API environment',
+        title: 'Configure and install both apps',
         paragraphs: [
-          'Create api-server/.env.local for server-only settings. Keep all credentials out of source control and configure the same values in the API hosting environment.',
+          'In the IDE terminal, copy each example file to the local-only environment filename. Fill in values only after receiving authorized credentials. Install frontend and API dependencies separately.',
         ],
-        bullets: [
-          'Cloudinary: CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY, CLOUDINARY_API_SECRET.',
-          'CORS: CORS_ALLOWED_ORIGIN should be the exact browser origin, including scheme and hostname.',
-          'Contact form: TURNSTILE_SECRET_KEY, SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS; CONTACT_TO is optional and defaults to SMTP_USER.',
-        ],
+        code: 'Copy-Item .env.example .env.local\nCopy-Item api-server\\.env.example api-server\\.env.local\nnpm ci\nPush-Location api-server\nnpm ci\nPop-Location',
       },
       {
-        title: 'Local URLs',
+        title: 'Run locally',
+        paragraphs: [
+          'Start the frontend and API in two separate IDE terminals. Keep both running while you work.',
+        ],
+        code: '# Terminal 1: from the project root\nnpm run dev\n\n# Terminal 2: from the project root\ncd api-server\nnpm run dev',
         bullets: [
           'Frontend: http://localhost:5173',
           'API: http://localhost:3000',
-          'Gallery albums: GET /cloudinary',
-          'Gallery photos: GET /cloudinary/photos?folder=…',
-          'Contact form: POST /contact',
+          'VITE_API_URL in the frontend local environment should point to http://localhost:3000.',
+          'CORS_ALLOWED_ORIGIN in the API local environment should be http://localhost:5173.',
+        ],
+      },
+      {
+        title: 'Production setup',
+        paragraphs: [
+          'The frontend is built by GitHub Actions and uploaded to the cPanel website root over FTPS when changes are pushed to master. GitHub Actions needs the cPanel FTP secrets and frontend build variables listed in Credentials.',
+          'The backend is a Vercel app using api-server/ as its project root. Configure its server-only environment variables in the Vercel project settings. Set CORS_ALLOWED_ORIGIN to the exact production frontend origin.',
+          'The Vercel and cPanel settings are production-only; never copy production secret values into local example files or commit them.',
+        ],
+        bullets: [
+          'Frontend host: cPanel; automated deployment workflow: .github/workflows/deploy-frontend.yml.',
+          'Backend host: Vercel; project root: api-server/.',
         ],
       },
     ],
@@ -272,6 +293,63 @@ const documents: Record<DocsSection, DocsDocument> = {
       },
     ],
   },
+  cred: {
+    section: 'cred',
+    path: 'cred',
+    label: 'Credentials',
+    title: 'Credentials and environment',
+    summary: 'Environment templates document required settings without containing real keys. Obtain access only from an authorized club contact.',
+    blocks: [
+      {
+        title: 'How to request access',
+        paragraphs: [
+          'Ask the club president or contact the previous developer for credentials and access to Cloudinary, Cloudflare Turnstile, SMTP, cPanel, and the Vercel project. Do not put credentials in source code, commits, chat messages, or screenshots.',
+          'The .env.example files contain placeholders only. Copy them to .env.local for local work, then add authorized values locally. .env.local files are ignored by Git.',
+        ],
+      },
+      {
+        title: 'Frontend: root .env.example',
+        paragraphs: [
+          'VITE_ values are compiled into the browser bundle and are public configuration, not private secrets. Use the site key from the authorized Turnstile configuration.',
+        ],
+        code: 'VITE_API_URL=http://localhost\nVITE_TURNSTILE_SITE_KEY=replace_with_turnstile_site_key',
+      },
+      {
+        title: 'Backend: api-server/.env.example',
+        paragraphs: [
+          'These variables are read by the Next.js API. Cloudinary, Turnstile, and SMTP values are private and belong in api-server/.env.local locally or the Vercel project environment in production.',
+        ],
+        code: 'CLOUDINARY_CLOUD_NAME=replace_with_cloud_name\nCLOUDINARY_API_KEY=replace_with_api_key\nCLOUDINARY_API_SECRET=replace_with_api_secret\nCORS_ALLOWED_ORIGIN=http://localhost\nTURNSTILE_SECRET_KEY=replace_with_turnstile_secret\nSMTP_HOST=replace_with_smtp_host\nSMTP_PORT=\nSMTP_USER=replace_with_smtp_user\nSMTP_PASS=replace_with_smtp_password\nCONTACT_TO=replace_with_contact_recipient',
+      },
+      {
+        title: 'Deployment-only GitHub settings',
+        paragraphs: [
+          'The frontend deploy workflow reads these from the repository Actions settings. Store the FTP connection values as GitHub Secrets and the Vite build values as GitHub Variables.',
+        ],
+        bullets: [
+          'GitHub Secrets: CPANEL_FTP_SERVER, CPANEL_FTP_USERNAME, CPANEL_FTP_PASSWORD.',
+          'GitHub Variables: VITE_API_URL, VITE_TURNSTILE_SITE_KEY.',
+          'Vercel environment: backend variables listed in api-server/.env.example, with production values supplied by the authorized owner.',
+        ],
+      },
+    ],
+  },
+  dev: {
+    section: 'dev',
+    path: 'dev',
+    label: 'Developer',
+    title: 'Developer and maintenance',
+    summary: 'Project authorship and contact links for the website developer.',
+    blocks: [
+      {
+        title: 'Developed and maintained by Dushko Sofronievski',
+        links: [
+          { label: 'Website: sofre.space', href: 'https://sofre.space' },
+          { label: 'GitHub: Sofre', href: 'https://github.com/Sofre' },
+        ],
+      },
+    ],
+  },
   'ci-cd': {
     section: 'ci-cd',
     path: 'ci/cd',
@@ -287,16 +365,20 @@ const documents: Record<DocsSection, DocsDocument> = {
       {
         title: 'Frontend hosting',
         paragraphs: [
-          'The project README identifies GOHost/cPanel as the frontend host. Build the root Vite project and publish the generated dist/ output.',
-          'The public/.htaccess fallback serves index.html for paths that do not match a static file, which is required for direct visits to Vue Router routes such as /docs/setup.',
-          'Set VITE_API_URL and VITE_TURNSTILE_SITE_KEY in the frontend build environment before building.',
+          'The frontend deployment is automated with GitHub Actions and FTPS to cPanel. A push to master runs npm ci, builds the root Vite app, and uploads dist/ to the configured website directory.',
+          'The root public/.htaccess provides the Vue Router fallback for direct visits to routes such as /docs/setup. Check the Actions run for success after pushing.',
+        ],
+        bullets: [
+          'GitHub Secrets: CPANEL_FTP_SERVER, CPANEL_FTP_USERNAME, CPANEL_FTP_PASSWORD.',
+          'GitHub Variables: VITE_API_URL, VITE_TURNSTILE_SITE_KEY.',
+          'Set server-dir to ./ when the FTP account already starts in the website document root; confirm the destination in cPanel.',
         ],
       },
       {
         title: 'API hosting',
         paragraphs: [
-          'The project README identifies Vercel as the API host. Configure the API project to use api-server/ as its project root, provide the server environment variables there, and deploy the Next.js application.',
-          'The root vercel.json includes rewrites for the frontend SPA routes. Keep route fallbacks aligned with Vue Router routes if the frontend is served through Vercel.',
+          'The backend is a separate Vercel app with api-server/ as its project root. Configure backend environment variables in the Vercel project settings; Vercel handles deployment for the connected project.',
+          'Set CORS_ALLOWED_ORIGIN to the exact frontend origin so browser requests are accepted.',
         ],
       },
       {
@@ -307,9 +389,9 @@ const documents: Record<DocsSection, DocsDocument> = {
         code: '$env:API_BASE_URL = "https://your-api-host"\n$env:API_TEST_ORIGIN = "https://your-frontend-host"\nnpm run test:api',
       },
       {
-        title: 'Automation status',
+        title: 'Deployment credentials',
         paragraphs: [
-          'A GitHub Actions workflow builds the frontend and deploys dist/ to cPanel when changes are pushed to master. The API is deployed separately through Vercel.',
+          'Ask the club president or contact the previous developer for deployment access. See Credentials for the required variable names and safe storage locations.',
         ],
       },
     ],

@@ -302,6 +302,26 @@ body {
   white-space: pre;
 }
 
+.docs-external-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem 1.4rem;
+  margin-top: 0.85rem;
+}
+
+.docs-external-link {
+  color: #7b1f1f;
+  font-size: 0.98rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.docs-external-link:hover,
+.docs-external-link:focus-visible {
+  color: #a33324;
+}
+
 .docs-page-nav {
   display: flex;
   justify-content: space-between;
