@@ -29,7 +29,7 @@
         "contact": "Contact",
         "email": "Email",
         "quickLinks": "Quick links",
-        "copyright": "© 2026 Beetle Club Macedonia 🇲🇰"
+        "copyright": "© HISTORIC VEHICLE CLUB BEETLE CLUB MACEDONIA SKOPJE 🇲🇰"
       }
     },
     "components": {
@@ -61,6 +61,8 @@
         "eventDetails": "Event details",
         "dateLabel": "Date",
         "locationLabel": "Location",
+        "descriptionLabel": "Description",
+        "infoLabel": "Info",
         "backToEvents": "Back to events"
       },
       "gallery": {
@@ -214,7 +216,7 @@
         "contact": "Контакт",
         "email": "Е-пошта",
         "quickLinks": "Брзи линкови",
-        "copyright": "© 2026 Beetle Club Macedonia 🇲🇰"
+        "copyright": "© КЛУБ ЗА ИСТОРИСКИ ВОЗИЛА БУБА КЛУБ МАКЕДОНИЈА СКОПЈЕ 🇲🇰"
         
       }
     },
@@ -247,6 +249,8 @@
         "eventDetails": "Детали за настанот",
         "dateLabel": "Датум",
         "locationLabel": "Локација",
+        "descriptionLabel": "Опис",
+        "infoLabel": "Информации",
         "backToEvents": "Назад кон настаните"
       },
       "gallery": {

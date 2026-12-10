@@ -14,8 +14,17 @@
       </div>
     </div>
 
-    <p class="intro-copy">{{ event.description }}</p>
-    <p class="detail-copy">{{ event.details }}</p>
+    <section class="event-copy-section">
+      <div class="event-copy-block">
+        <strong class="event-copy-label">{{ content.pages.events.descriptionLabel }}</strong>
+        <p class="intro-copy">{{ event.description }}</p>
+      </div>
+
+      <div class="event-copy-block">
+        <strong class="event-copy-label">{{ content.pages.events.infoLabel }}</strong>
+        <p class="detail-copy">{{ event.details }}</p>
+      </div>
+    </section>
 
     <router-link class="feature-button" to="/events">{{ content.pages.events.backToEvents }}</router-link>
   </section>
@@ -113,7 +122,7 @@ h2 {
 }
 
 .event-meta-label {
-  font-size: 0.68rem;
+  font-size: 0.72rem;
   font-weight: 900;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -121,20 +130,40 @@ h2 {
 }
 
 .event-meta-item span:last-child {
-  font-size: 1rem;
-  font-weight: 700;
-  color: #171a1d;
+  font-size: 1.22rem;
+  font-weight: 900;
+  color: #4f2f2b;
+}
+
+.event-copy-section {
+  display: grid;
+  gap: 1rem;
+  padding: 1rem 1.1rem;
+  background: #d9d2c4;
+  border: 6px solid #1c1e22;
+  box-shadow: inset 0 0 0 3px #8a7d67;
+}
+
+.event-copy-block {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.event-copy-label {
+  font-size: 0.9rem;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #4f2f2b;
 }
 
 .intro-copy,
 .detail-copy {
   margin: 0;
-  color: rgba(24, 27, 30, 0.82);
+  color: #4f2f2b;
+  font-size: 1.2rem;
+  font-weight: 800;
   line-height: 1.8;
-}
-
-.detail-copy {
-  padding-top: 0.4rem;
 }
 
 .feature-button {

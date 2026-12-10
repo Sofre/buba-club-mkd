@@ -6,8 +6,15 @@ import GalleryPage from '../pages/GalleryPage.vue'
 import HeritagePage from '../pages/HeritagePage.vue'
 import ModelBeetlePage from '../pages/ModelBeetlePage.vue'
 import TermsAndRulesPage from '../pages/TermsAndRulesPage.vue'
+import DocsPage from '../pages/DocsPage.vue'
 
 const routes = [
+  { path: '/docs', redirect: '/docs/overview' },
+  { path: '/docs/overview', name: 'docs-overview', component: DocsPage, props: { section: 'overview' } },
+  { path: '/docs/setup', name: 'docs-setup', component: DocsPage, props: { section: 'setup' } },
+  { path: '/docs/devnotes', name: 'docs-devnotes', component: DocsPage, props: { section: 'devnotes' } },
+  { path: '/docs/system', name: 'docs-system', component: DocsPage, props: { section: 'system' } },
+  { path: '/docs/ci/cd', name: 'docs-ci-cd', component: DocsPage, props: { section: 'ci-cd' } },
   { path: '/', name: 'home', component: HomePage },
   { path: '/events', name: 'events', component: EventsPage },
   { path: '/events/:id', name: 'event-detail', component: EventDetailPage },

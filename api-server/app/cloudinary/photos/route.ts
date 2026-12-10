@@ -1,5 +1,10 @@
 import { NextRequest, NextResponse } from "next/server"
 import cloudinary from "@/lib/config"
+import { corsHeaders } from "@/lib/cors"
+
+export async function OPTIONS() {
+  return new NextResponse(null, { status: 204, headers: corsHeaders })
+}
 
 export async function GET(request: NextRequest) {
   try {
@@ -11,7 +16,7 @@ export async function GET(request: NextRequest) {
     if (!folder) {
       return NextResponse.json(
         { error: "folder is required" },
-        { status: 400 },
+        { status: 400, headers: corsHeaders },
       )
     }
 
@@ -79,6 +84,7 @@ export async function GET(request: NextRequest) {
       },
       {
         headers: {
+          ...corsHeaders,
           "Cache-Control":
             "public, s-maxage=3600, stale-while-revalidate=86400",
         },
@@ -89,7 +95,7 @@ export async function GET(request: NextRequest) {
 
     return NextResponse.json(
       { error: "Failed to load photos" },
-      { status: 500 },
+      { status: 500, headers: corsHeaders },
     )
   }
 }

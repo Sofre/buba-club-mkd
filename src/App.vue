@@ -1,5 +1,9 @@
 <template>
-  <div class="app-frame">
+  <div v-if="isDocsRoute" class="docs-app-frame">
+    <router-view />
+  </div>
+
+  <div v-else class="app-frame">
     <div
       v-if="showSplash"
       class="splash-screen"
@@ -171,7 +175,7 @@
 
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
-import { useRouter } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
 import bubaLogo from './assets/icons/bubalogo.jpg'
 import { socialProfiles } from './services_and_configuratables/socials'
 import { events, getLocalizedEvent } from './services_and_configuratables/events'
@@ -254,7 +258,9 @@ const formattedEventLocation = computed(() => {
   return nextEvent.value.location.toUpperCase()
 })
 
+const route = useRoute()
 const router = useRouter()
+const isDocsRoute = computed(() => route.path === '/docs' || route.path.startsWith('/docs/'))
 
 const handleEventBannerClick = () => {
   if (nextEvent.value?.id) {
@@ -438,15 +444,21 @@ router.beforeEach(() => {
 }
 
 .footer-plate__bottom {
+  display: flex;
+  justify-content: center;
+  align-items: center;
   margin-top: 0.85rem;
   padding-top: 0.8rem;
   border-top: 1px solid rgba(34, 27, 22, 0.16);
+  text-align: center;
 }
 
 .footer-plate__bottom p {
+  width: 100%;
   margin: 0;
   color: #2f343d;
   font-size: 0.9rem;
+  text-align: center;
 }
 
 /* Initial splash screen */

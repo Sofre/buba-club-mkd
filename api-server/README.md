@@ -1,5 +1,17 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
+## Test the deployed API
+
+From `api-server`, use PowerShell to test the GET endpoints and CORS headers:
+
+```powershell
+$env:API_BASE_URL = "https://buba-mkd-api.vercel.app"
+$env:API_TEST_ORIGIN = "https://yourdomain.com"
+npm run test:api
+```
+
+Set `API_TEST_ORIGIN` to the exact frontend origin, including `https://` and `www` if used. The script checks CORS preflight and GET responses for the album and photo endpoints. It picks the first album for the photo request; set `API_TEST_FOLDER` to test a specific folder.
+
 ## Getting Started
 
 First, run the development server:

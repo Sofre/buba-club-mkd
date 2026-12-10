@@ -5,7 +5,9 @@ const apiBaseUrl = (
 ).replace(/\/+$/, "")
 
 const expectedOrigin =
-  process.env.CORS_ALLOWED_ORIGIN || "http://localhost:5173"
+  process.env.API_TEST_ORIGIN ||
+  process.env.CORS_ALLOWED_ORIGIN ||
+  "http://localhost:5173"
 const requestedFolder = process.env.API_TEST_FOLDER
 const failures = []
 let passed = 0
@@ -22,6 +24,10 @@ const report = (name, ok, detail) => {
 const request = async (path, options = {}) => {
   const response = await fetch(`${apiBaseUrl}${path}`, {
     ...options,
+    headers: {
+      Origin: expectedOrigin,
+      ...options.headers,
+    },
     signal: AbortSignal.timeout(15_000),
   })
 
@@ -32,27 +38,25 @@ const isObject = (value) =>
   typeof value === "object" && value !== null && !Array.isArray(value)
 
 console.log(`Testing API at ${apiBaseUrl}`)
+console.log(`Testing browser origin ${expectedOrigin}`)
 
 try {
-  const preflight = await request("/cloudinary", {
-    method: "OPTIONS",
-    headers: {
-      Origin: expectedOrigin,
-      "Access-Control-Request-Method": "GET",
-      "Access-Control-Request-Headers": "content-type",
-    },
-  })
-  const allowMethods =
-    preflight.headers.get("access-control-allow-methods") || ""
-  const preflightOk =
-    preflight.status === 204 &&
-    preflight.headers.get("access-control-allow-origin") === expectedOrigin &&
-    allowMethods.split(",").map((method) => method.trim()).includes("GET")
-  report(
-    "CORS preflight for GET /cloudinary",
-    preflightOk,
-    `HTTP ${preflight.status}`,
-  )
+  for (const path of ["/cloudinary", "/cloudinary/photos"]) {
+    const preflight = await request(path, {
+      method: "OPTIONS",
+      headers: {
+        "Access-Control-Request-Method": "GET",
+        "Access-Control-Request-Headers": "content-type",
+      },
+    })
+    const allowMethods =
+      preflight.headers.get("access-control-allow-methods") || ""
+    const preflightOk =
+      preflight.status === 204 &&
+      preflight.headers.get("access-control-allow-origin") === expectedOrigin &&
+      allowMethods.split(",").map((method) => method.trim()).includes("GET")
+    report(`CORS preflight for GET ${path}`, preflightOk, `HTTP ${preflight.status}`)
+  }
 
   const albumsResponse = await request("/cloudinary")
   let albumsPayload
@@ -64,6 +68,7 @@ try {
 
   const albumsValid =
     albumsResponse.ok &&
+    albumsResponse.headers.get("access-control-allow-origin") === expectedOrigin &&
     isObject(albumsPayload) &&
     Array.isArray(albumsPayload.albums) &&
     albumsPayload.albums.every(
@@ -75,7 +80,9 @@ try {
   report(
     "GET /cloudinary returns albums",
     albumsValid,
-    `HTTP ${albumsResponse.status}; ${
+    `HTTP ${albumsResponse.status}; CORS ${
+      albumsResponse.headers.get("access-control-allow-origin") || "missing"
+    }; ${
       Array.isArray(albumsPayload?.albums)
         ? `${albumsPayload.albums.length} album(s)`
         : "invalid response"
@@ -92,8 +99,12 @@ try {
   report(
     "GET /cloudinary/photos requires folder",
     missingFolderResponse.status === 400 &&
+      missingFolderResponse.headers.get("access-control-allow-origin") ===
+        expectedOrigin &&
       missingFolderPayload?.error === "folder is required",
-    `HTTP ${missingFolderResponse.status}`,
+    `HTTP ${missingFolderResponse.status}; CORS ${
+      missingFolderResponse.headers.get("access-control-allow-origin") || "missing"
+    }`,
   )
 
   if (albumsValid) {
@@ -118,6 +129,8 @@ try {
 
       const photosValid =
         photosResponse.ok &&
+        photosResponse.headers.get("access-control-allow-origin") ===
+          expectedOrigin &&
         isObject(photosPayload) &&
         Array.isArray(photosPayload.photos) &&
         photosPayload.photos.every(
@@ -134,7 +147,9 @@ try {
       report(
         "GET /cloudinary/photos?folder=… returns photos",
         photosValid,
-        `HTTP ${photosResponse.status}; ${
+        `HTTP ${photosResponse.status}; CORS ${
+          photosResponse.headers.get("access-control-allow-origin") || "missing"
+        }; ${
           Array.isArray(photosPayload?.photos)
             ? `${photosPayload.photos.length} photo(s)`
             : "invalid response"

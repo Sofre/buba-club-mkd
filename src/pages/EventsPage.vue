@@ -7,18 +7,18 @@
       <div>
         <p class="eyebrow">{{ content.pages.events.nextUp }}</p>
         <h3>{{ nextEvent.title }}</h3>
-        <p>{{ formattedDate(nextEvent.date) }}</p>
-        <p>{{ nextEvent.description }}</p>
+        <p class="event-date">{{ formattedDate(nextEvent.date) }}</p>
+        <p class="event-description">{{ nextEvent.description }}</p>
       </div>
       <router-link class="feature-button" :to="`/events/${nextEvent.id}`">View details</router-link>
     </div>
 
     <div class="event-list">
-      <article v-for="event in upcomingEvents" :key="event.id" class="event-item">
+      <article v-for="event in otherUpcomingEvents" :key="event.id" class="event-item">
         <h3>{{ event.title }}</h3>
-        <p>{{ formattedDate(event.date) }}</p>
-        <p>{{ event.location }}</p>
-        <p>{{ event.description }}</p>
+        <p class="event-date">{{ formattedDate(event.date) }}</p>
+        <p class="event-location">{{ event.location }}</p>
+        <p class="event-description">{{ event.description }}</p>
         <router-link class="secondary-link" :to="`/events/${event.id}`">{{ content.pages.events.viewDetails }}</router-link>
       </article>
     </div>
@@ -41,6 +41,7 @@ const sortedEvents = computed(() =>
 
 const upcomingEvents = computed(() => sortedEvents.value.filter((event) => new Date(event.date).getTime() >= Date.now()))
 const nextEvent = computed(() => upcomingEvents.value[0])
+const otherUpcomingEvents = computed(() => upcomingEvents.value.slice(1))
 
 const formattedDate = (value: string) => new Date(value).toLocaleString(currentLanguageCode.value === 'mkd' ? 'mk' : 'en', {
   dateStyle: 'full',
@@ -128,6 +129,21 @@ const formattedDate = (value: string) => new Date(value).toLocaleString(currentL
   line-height: 1.7;
 }
 
+.featured-event-card .event-date,
+.event-item .event-date,
+.event-item .event-location {
+  color: #4f2f2b;
+  font-size: 1.22rem;
+  font-weight: 900;
+}
+
+.featured-event-card .event-description,
+.event-item .event-description {
+  color: #4f2f2b;
+  font-size: 1.2rem;
+  font-weight: 800;
+}
+
 .feature-button,
 .secondary-link {
   display: inline-flex;
@@ -185,6 +201,7 @@ const formattedDate = (value: string) => new Date(value).toLocaleString(currentL
 .event-item h3 {
   margin: 0;
   font-size: 1.3rem;
+  font-weight: 900;
   line-height: 1.2;
   color: #171a1d;
 }
@@ -197,6 +214,8 @@ const formattedDate = (value: string) => new Date(value).toLocaleString(currentL
 
 .event-item .secondary-link {
   margin-top: 0.3rem;
+  background: #7b1f1f;
+  color: #f5f0e9;
 }
 
 @media (max-width: 720px) {

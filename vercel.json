@@ -1,5 +1,7 @@
 {
   "rewrites": [
+    { "source": "/docs", "destination": "/index.html" },
+    { "source": "/docs/:path*", "destination": "/index.html" },
     { "source": "/events/:id", "destination": "/index.html" },
     { "source": "/events", "destination": "/index.html" },
     { "source": "/gallery", "destination": "/index.html" },

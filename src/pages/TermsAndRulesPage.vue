@@ -78,13 +78,6 @@
 
       <div ref="captchaRef" class="join-captcha"></div>
 
-      <p v-if="submitStatus === 'success'" class="join-form-message join-form-message--success" role="status">
-        {{ t.success }}
-      </p>
-      <p v-if="submitStatus === 'error'" class="join-form-message join-form-message--error" role="alert">
-        {{ errorMessage }}
-      </p>
-
       <div class="form-actions">
         <button
           class="button button--primary"
@@ -95,6 +88,16 @@
         </button>
       </div>
     </form>
+
+    <MembershipResultModal
+      :open="isResultModalOpen"
+      :status="submitStatus === 'success' ? 'success' : 'error'"
+      :eyebrow="submitStatus === 'success' ? t.membershipLabel : t.noticeLabel"
+      :title="submitStatus === 'success' ? t.successTitle : t.errorTitle"
+      :message="submitStatus === 'success' ? t.success : errorMessage"
+      :close-label="t.close"
+      @close="closeResultModal"
+    />
   </section>
 </template>
 
@@ -102,6 +105,7 @@
 import { computed, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue'
 import { currentLanguageCode } from '../services_and_configuratables/translations_state_change'
 import bubaLogo from '../assets/icons/bubalogo.jpg'
+import MembershipResultModal from '../components/MembershipResultModal.vue'
 
 const isMkd = computed(() => currentLanguageCode.value === 'mkd')
 
@@ -192,6 +196,7 @@ const form = reactive({
 const allAgreed = computed(() => Object.values(agreements).every(Boolean))
 
 const submitStatus = ref<'idle' | 'success' | 'error'>('idle')
+const isResultModalOpen = ref(false)
 const isSubmitting = ref(false)
 const errorMessage = ref('')
 const captchaRef = ref<HTMLElement | null>(null)
@@ -309,10 +314,15 @@ const t = computed(() => {
       additionalInfo: 'Додатни информации',
       submitButton: 'Испрати барање за членство',
       sending: 'Се испраќа...',
-      success: 'Ви благодариме! Вашето барање е успешно испратено.',
+      membershipLabel: 'Членство',
+      noticeLabel: 'Известување',
+      successTitle: 'Барањето е испратено',
+      success: 'Ќе ве контактираме наскоро. Ви посакуваме убав ден.',
+      errorTitle: 'Нешто тргна наопаку',
       captchaRequired: 'Ве молиме завршете ја верификацијата пред да испратите.',
-      captchaFailed: 'Верификацијата не успеа. Обидете се повторно.',
-      error: 'Настана грешка. Барањето не е испратено, обидете се повторно.',
+      captchaFailed: 'Верификацијата не успеа. Бубата денес не сака да запали. Обидете се повторно.',
+      error: 'Барањето не е испратено. Бубата денес не сака да запали. Обидете се повторно.',
+      close: 'Затвори',
     }
   }
 
@@ -333,12 +343,21 @@ const t = computed(() => {
     additionalInfo: 'Additional information',
     submitButton: 'Send request for membership',
     sending: 'Sending...',
-    success: 'Thank you! Your request has been sent successfully.',
+    membershipLabel: 'Membership',
+    noticeLabel: 'Notice',
+    successTitle: 'Request sent',
+    success: 'We will contact you soon. Have a nice day.',
+    errorTitle: 'Something went wrong',
     captchaRequired: 'Please complete the verification before sending.',
-    captchaFailed: 'Verification failed. Please try again.',
-    error: 'Something went wrong. Your request was not sent, please try again.',
+    captchaFailed: 'Verification failed. Looks like the Beetle will not start today. Please try again.',
+    error: 'Your request was not sent. Looks like the Beetle will not start today. Please try again.',
+    close: 'Close',
   }
 })
+
+const closeResultModal = () => {
+  isResultModalOpen.value = false
+}
 
 const submitRequest = async () => {
   if (!allAgreed.value || isSubmitting.value) {
@@ -348,11 +367,13 @@ const submitRequest = async () => {
   if (!captchaToken.value) {
     errorMessage.value = t.value.captchaRequired
     submitStatus.value = 'error'
+    isResultModalOpen.value = true
     return
   }
 
   isSubmitting.value = true
   submitStatus.value = 'idle'
+  isResultModalOpen.value = false
   errorMessage.value = ''
 
   try {
@@ -378,12 +399,14 @@ const submitRequest = async () => {
     if (!response.ok) {
       const data = (await response.json().catch(() => null)) as { error?: string } | null
       const isCaptchaFailure = response.status === 403 || data?.error === 'Captcha failed'
-      errorMessage.value = isCaptchaFailure ? t.value.captchaFailed : data?.error || t.value.error
+      errorMessage.value = isCaptchaFailure ? t.value.captchaFailed : t.value.error
       submitStatus.value = 'error'
+      isResultModalOpen.value = true
       return
     }
 
     submitStatus.value = 'success'
+    isResultModalOpen.value = true
     form.name = ''
     form.surname = ''
     form.address = ''
@@ -399,6 +422,7 @@ const submitRequest = async () => {
     console.error(error)
     errorMessage.value = t.value.error
     submitStatus.value = 'error'
+    isResultModalOpen.value = true
   } finally {
     isSubmitting.value = false
   }

@@ -31,7 +31,7 @@ export const heritagePageDataEng: HeritagePageData = {
       year: '2011',
       header: 'The First Birthday',
       paragraphs: [
-        'In 2002, Beetle Club Macedonia marked its first year as a community. The first anniversary was an important milestone because it showed that the idea behind the club could grow beyond a small gathering of owners. The Beetle was becoming a reason for people to meet, travel, exchange stories, and build friendships. Every car brought its own history, whether it had belonged to a family for years, had been restored by its owner, or had recently found a new home in Macedonia.',
+        'In 2011, Beetle Club Macedonia marked its first year as a community. The first anniversary was an important milestone because it showed that the idea behind the club could grow beyond a small gathering of owners. The Beetle was becoming a reason for people to meet, travel, exchange stories, and build friendships. Every car brought its own history, whether it had belonged to a family for years, had been restored by its owner, or had recently found a new home in Macedonia.',
         'The first birthday also established a tradition that would become an important part of the club identity: celebrating the cars and the people behind them. The anniversary was not simply about counting another year; it was about recognizing the community that had formed around the Beetle. Through shared drives, conversations, mechanical knowledge, restoration advice, and countless photographs, the club began creating its own history alongside the history of the cars it represented.',
       ],
     },
@@ -49,7 +49,7 @@ export const heritagePageDataEng: HeritagePageData = {
       year: '2025',
       header: '15 Years of Heritage',
       paragraphs: [
-        'In 2017, Beetle Club Macedonia celebrated 15 years since its formation. By this point, the club had become a recognizable part of the classic-car community in Macedonia, bringing together owners and admirers of the Volkswagen Beetle around events, gatherings, drives, and the preservation of automotive heritage. Fifteen years represented an entire generation of memories — cars that had been restored, friendships that had been formed, and members who had discovered their passion for the Beetle through the club.',
+        'In 2025, Beetle Club Macedonia celebrated 15 years since its formation. By this point, the club had become a recognizable part of the classic-car community in Macedonia, bringing together owners and admirers of the Volkswagen Beetle around events, gatherings, drives, and the preservation of automotive heritage. Fifteen years represented an entire generation of memories — cars that had been restored, friendships that had been formed, and members who had discovered their passion for the Beetle through the club.',
         'The fifteenth anniversary was also a reminder that preserving a classic car is about more than maintaining metal, paint, and mechanical parts. Every Beetle has a story, and every owner adds another chapter to that story. The club continued to connect generations by giving experienced owners an opportunity to share their knowledge while introducing younger enthusiasts to the character of the air-cooled Volkswagen. After fifteen years, the original idea remained unchanged: bring people together through the Beetle and keep its heritage alive.',
       ],
     },
@@ -87,7 +87,7 @@ export const heritagePageDataMkd: HeritagePageData = {
       year: '2011',
       header: 'Првиот роденден',
       paragraphs: [
-        'Во 2002 година, Буба Клуб Македонија ја одбележа својата прва година како заедница. Првата годишнина беше важна пресвртница бидејќи покажа дека идејата зад клубот може да порасне надвор од мало дружење на сопственици. Бубата стануваше причина луѓето да се среќаваат, да патуваат, да разменуваат приказни и да градат пријателства. Секој автомобил носеше своја историја — без разлика дали со години им припаѓал на семејство, го реставрирал сопственикот или неодамна нашол нов дом во Македонија.',
+        'Во 2011 година, Буба Клуб Македонија ја одбележа својата прва година како заедница. Првата годишнина беше важна пресвртница бидејќи покажа дека идејата зад клубот може да порасне надвор од мало дружење на сопственици. Бубата стануваше причина луѓето да се среќаваат, да патуваат, да разменуваат приказни и да градат пријателства. Секој автомобил носеше своја историја — без разлика дали со години им припаѓал на семејство, го реставрирал сопственикот или неодамна нашол нов дом во Македонија.',
         'Првиот роденден воспостави и традиција која ќе стане важен дел од идентитетот на клубот: славење на автомобилите и луѓето зад нив. Годишнината не беше само броење на уште една година; таа беше признание за заедницата што се формираше околу Бубата. Преку заедничките вожњи, разговорите, механичкото знаење, советите за реставрација и безбројните фотографии, клубот започна да ја создава сопствената историја паралелно со историјата на автомобилите што ги претставува.',
       ],
     },
@@ -105,7 +105,7 @@ export const heritagePageDataMkd: HeritagePageData = {
       year: '2025',
       header: '15 години наследство',
       paragraphs: [
-        'Во 2017 година, Буба Клуб Македонија прослави 15 години од своето формирање. Дотогаш, клубот веќе беше препознатлив дел од заедницата на класични автомобили во Македонија, обединувајќи сопственици и обожаватели на Фолксваген Бубата околу настани, дружења, вожњи и зачувување на автомобилското наследство. Петнаесет години претставуваа цела генерација сеќавања — автомобили што биле реставрирани, пријателства што биле создадени и членови кои ја откриле својата љубов кон Бубата преку клубот.',
+        'Во 2025 година, Буба Клуб Македонија прослави 15 години од своето формирање. Дотогаш, клубот веќе беше препознатлив дел од заедницата на класични автомобили во Македонија, обединувајќи сопственици и обожаватели на Фолксваген Бубата околу настани, дружења, вожњи и зачувување на автомобилското наследство. Петнаесет години претставуваа цела генерација сеќавања — автомобили што биле реставрирани, пријателства што биле создадени и членови кои ја откриле својата љубов кон Бубата преку клубот.',
         'Петнаесетгодишнината беше и потсетник дека зачувувањето на еден класичен автомобил е повеќе од одржување на лимарија, боја и механички делови. Секоја Буба има своја приказна, а секој сопственик додава ново поглавје кон неа. Клубот продолжи да ги поврзува генерациите, давајќи им можност на искусните сопственици да го споделат своето знаење, а на помладите ентузијасти да го запознаат карактерот на воздушно ладениот Фолксваген. По петнаесет години, оригиналната идеја остана иста: да се обединат луѓето преку Бубата и да се одржи живо нејзиното наследство.',
       ],
     },
